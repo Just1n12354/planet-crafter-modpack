@@ -20,4 +20,4 @@ foreach ($mod in $mods) {
 }
 Remove-Item $tmp -Recurse -Force
 
-& "$PSScriptRoot\build.ps1" -GameDir $GameDir -OutDir "$PluginDir\JustinHelfer"
+& "$PSScriptRoot\src\build.ps1" -GameDir $GameDir -OutDir "$PluginDir\JustinHelfer"
