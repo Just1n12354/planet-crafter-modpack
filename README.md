@@ -51,6 +51,10 @@ Tested with game version 2.210 and BepInEx 5.4.23.6, single player. As a co-op g
 
 Modpack aus meinem Mod und fünf Mods von akarnokd. Installieren mit install.ps1. Mein Mod: Bauliste anheften, Material aus den Kisten holen, Kisten finden, Todesmarker. Alle Tasten stehen oben in der Tabelle und im Spiel unter Esc > ModHilfe.
 
+## Support
+
+The mod is free. If you want to say thanks: [paypal.me/ImJustinin](https://paypal.me/ImJustinin)
+
 ## License
 
 My code: MIT. The akarnokd mods are Apache-2.0, are not part of this repository and are downloaded from the author. This is an unofficial fan project, not affiliated with Miju Games.
