@@ -13,7 +13,7 @@ using UnityEngine.InputSystem;
 
 namespace JustinHelfer
 {
-    [BepInPlugin("justin.planetcrafter.helfer", "Justin Helfer", "1.7.0")]
+    [BepInPlugin("justin.planetcrafter.helfer", "Justin Helfer", "1.7.1")]
     [BepInDependency(AutoStoreId, BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency(NaheKistenId, BepInDependency.DependencyFlags.SoftDependency)]
     public class Plugin : BaseUnityPlugin
@@ -78,7 +78,7 @@ namespace JustinHelfer
             keyLeeren = Config.Bind("Tasten", "AllesLoesen", Key.O, "Alle angehefteten Listen und den Todes-Beacon entfernen");
             panelOben = Config.Bind("Anzeige", "AbstandOben", 220, "Abstand der Materialliste vom oberen Rand (bei 1080p)");
             beaconAn = Config.Bind("Beacon", "An", true, "Todesort als Marker anzeigen");
-            keySuchen = Config.Bind("Tasten", "KistenZeigen", Key.V, "Gedrueckt halten: Kisten mit fehlendem Material markieren");
+            keySuchen = Config.Bind("Tasten", "KistenMarkieren", Key.B, "Gedrueckt halten: Kisten mit fehlendem Material markieren");
             keyAnzeige = Config.Bind("Tasten", "AnzeigeAusblenden", Key.I, "Alle Anzeigen dieses Mods aus- und einblenden");
             infoAn = Config.Bind("Anzeige", "Infozeile", true, "Uhrzeit, Spielzeit und Inventarplaetze anzeigen");
             keyHilfe = Config.Bind("Tasten", "Hilfe", Key.J, "Tastenuebersicht ein- und ausblenden");

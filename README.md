@@ -19,7 +19,8 @@ Game in another folder? Run `install.ps1 -GameDir "D:\...\The Planet Crafter"`.
 | P | Point at a blueprint: pin its materials to the screen (max. 4) |
 | Shift+P | Plan it 2x, 3x ... up to 10x |
 | H | Point at a blueprint: fetch the missing materials from chests within 40 m |
-| V (hold) | Show the chests that contain missing materials |
+| V | Store your backpack into nearby chests that already hold the same item (Auto Store, pinned materials stay) |
+| B (hold) | Show the chests that contain missing materials |
 | J | Key overview |
 | I | Hide / show the mod |
 | O | Clear pinned lists and death marker |
@@ -37,7 +38,7 @@ Range of H: `Reichweite` in `BepInEx/config/justin.planetcrafter.helfer.cfg`, de
 |---|---|---|
 | Justin Helfer | Justin | see above |
 | (Cheat) Craft From Nearby Containers | akarnokd | craft and build with items from chests within 40 m |
-| (Cheat) Auto Store | akarnokd | K stores your backpack into nearby chests |
+| (Cheat) Auto Store | akarnokd | V stores your backpack into nearby chests |
 | (UI) Continue | akarnokd | continue button in the main menu |
 | (UI) Inventory Move Multiple Items | akarnokd | move several items at once |
 | (UI) Mod Config Menu | akarnokd | change mod settings in game |

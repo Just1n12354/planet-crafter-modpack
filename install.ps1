@@ -20,4 +20,11 @@ foreach ($mod in $mods) {
 }
 Remove-Item $tmp -Recurse -Force
 
+# Auto Store on V instead of K, range 40 m. An existing config is left alone.
+$cfg = "$GameDir\BepInEx\config\akarnokd.theplanetcraftermods.cheatautostore.cfg"
+if (-not (Test-Path $cfg)) {
+    New-Item -ItemType Directory -Force (Split-Path $cfg) | Out-Null
+    Set-Content $cfg "[General]", "Key = <Keyboard>/V", "Range = 40"
+}
+
 & "$PSScriptRoot\src\build.ps1" -GameDir $GameDir -OutDir "$PluginDir\JustinHelfer"

@@ -20,7 +20,7 @@
 <text x="910" y="160" font-size="20">Anzeige beim Laufen</text>
 <text x="910" y="186" font-size="20">habe / brauche  1/3</text>
 <rect x="760" y="270" width="300" height="90" rx="14" fill="#ffec99" stroke="#1e1e1e" stroke-width="2"/>
-<text x="910" y="310" font-size="20">V halten</text>
+<text x="910" y="310" font-size="20">B halten</text>
 <text x="910" y="336" font-size="20">Kisten markieren</text>
 <rect x="380" y="270" width="300" height="90" rx="14" fill="#ffec99" stroke="#1e1e1e" stroke-width="2"/>
 <text x="530" y="310" font-size="20">H  Material holen</text>
@@ -38,7 +38,7 @@
 <text x="150" y="460" font-size="20">Craft From Nearby</text>
 <text x="150" y="486" font-size="20">Containers (40 m)</text>
 <rect x="760" y="420" width="300" height="90" rx="14" fill="#d0bfff" stroke="#1e1e1e" stroke-width="2"/>
-<text x="910" y="460" font-size="20">Auto Store  K</text>
+<text x="910" y="460" font-size="20">Auto Store  V</text>
 <text x="910" y="486" font-size="20">Pin-Material bleibt</text>
 <rect x="760" y="600" width="300" height="90" rx="14" fill="#d0bfff" stroke="#1e1e1e" stroke-width="2"/>
 <text x="910" y="640" font-size="20">Continue, Mehrfach-</text>
