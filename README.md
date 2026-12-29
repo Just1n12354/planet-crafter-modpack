@@ -1,10 +1,25 @@
-# Justin Helfer - quality of life mod for The Planet Crafter
+# Planet Crafter Modpack
 
-No free items, no speed boost, no teleport. It shows information and moves items you already own.
+My quality-of-life setup for The Planet Crafter: my own mod **Justin Helfer** plus five mods by [akarnokd](https://github.com/akarnokd/ThePlanetCrafterMods).
+
+| Mod | Author | What it does |
+|---|---|---|
+| Justin Helfer | me | pin blueprints, fetch from chests, find chests, death marker |
+| (Cheat) Craft From Nearby Containers | akarnokd | build and craft with items from chests within 40 m (Home toggles) |
+| (Cheat) Auto Store | akarnokd | K stores your backpack into nearby chests |
+| (UI) Continue | akarnokd | continue button in the main menu |
+| (UI) Inventory Move Multiple Items | akarnokd | move several items at once |
+| (UI) Mod Config Menu | akarnokd | change mod settings in game |
+
+My own mod gives no free items, no speed boost and no teleport. It shows information and moves items you already own. The two mods marked "(Cheat)" by their author make chest handling easier than in the base game; delete their folders if you do not want that.
+
+![overview](docs/modpack.svg)
+
+The same diagram, editable: [docs/modpack.excalidraw](docs/modpack.excalidraw)
+
+## Justin Helfer
 
 This is an unofficial fan mod, not affiliated with Miju Games.
-
-## Features
 
 | Key | What it does |
 |---|---|
@@ -26,16 +41,16 @@ Keys can be changed in `BepInEx/config/justin.planetcrafter.helfer.cfg`. In-game
 ## Install
 
 1. Install [BepInEx 5](https://github.com/BepInEx/BepInEx/releases) (x64) into the game folder and start the game once.
-2. Close the game and run `powershell -ExecutionPolicy Bypass -File build.ps1` (Windows, uses the C# compiler that ships with Windows).
+2. Close the game and run `powershell -ExecutionPolicy Bypass -File install.ps1`.
 
-Tested with game version 2.210 and BepInEx 5.4.23.6, single player. As a co-op guest some chest counts may be missing.
+The script downloads akarnokd's mods from the official v810 release and builds mine with the C# compiler that ships with Windows. Only want my mod? Run `build.ps1` instead.
 
-Optional: works together with akarnokd's *Craft From Nearby Containers* and *Auto Store* (pinned materials stay in your backpack). Neither is required or included.
+Tested with game version 2.210 and BepInEx 5.4.23.6, single player. As a co-op guest some chest counts may be missing. If you have akarnokd's *Pin Recipe to Screen*, remove it, or you get two lists.
 
 ## Deutsch
 
-Komfort-Mod ohne Cheats wie Gratis-Items, Tempo oder Teleport: Bauliste anheften, Material aus den Kisten holen, Kisten finden, Todesmarker. Alle Tasten stehen oben in der Tabelle und im Spiel unter Esc > ModHilfe.
+Modpack aus meinem Mod und fünf Mods von akarnokd. Installieren mit install.ps1. Mein Mod: Bauliste anheften, Material aus den Kisten holen, Kisten finden, Todesmarker. Alle Tasten stehen oben in der Tabelle und im Spiel unter Esc > ModHilfe.
 
 ## License
 
-MIT
+My code: MIT. The akarnokd mods are Apache-2.0, are not part of this repository and are downloaded from the author. This is an unofficial fan project, not affiliated with Miju Games.

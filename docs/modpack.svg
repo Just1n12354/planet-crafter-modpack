@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 0 1100 720" font-family="Segoe UI, sans-serif" text-anchor="middle">
+<rect x="-20" y="0" width="1100" height="720" fill="#fff"/>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z"/></marker></defs>
+<text x="530" y="46" font-size="24">Planet Crafter Modpack   (gelb/rot: Justin Helfer, violett: akarnokd)</text>
+<line x1="306" y1="165" x2="374" y2="165" stroke="#1e1e1e" stroke-width="2" marker-end="url(#p)"/>
+<line x1="686" y1="165" x2="754" y2="165" stroke="#1e1e1e" stroke-width="2" marker-end="url(#p)"/>
+<line x1="910" y1="216" x2="910" y2="264" stroke="#1e1e1e" stroke-width="2" marker-end="url(#p)"/>
+<line x1="754" y1="315" x2="686" y2="315" stroke="#1e1e1e" stroke-width="2" marker-end="url(#p)"/>
+<line x1="279" y1="216" x2="401" y2="264" stroke="#1e1e1e" stroke-width="2" marker-end="url(#p)"/>
+<line x1="530" y1="366" x2="530" y2="414" stroke="#1e1e1e" stroke-width="2" marker-end="url(#p)"/>
+<line x1="306" y1="465" x2="374" y2="465" stroke="#1e1e1e" stroke-width="2" marker-end="url(#p)"/>
+<line x1="754" y1="465" x2="686" y2="465" stroke="#1e1e1e" stroke-width="2" marker-end="url(#p)"/>
+<rect x="0" y="120" width="300" height="90" rx="14" fill="#a5d8ff" stroke="#1e1e1e" stroke-width="2"/>
+<text x="150" y="160" font-size="20">Baumenü</text>
+<text x="150" y="186" font-size="20">Maus auf Bauplan</text>
+<rect x="380" y="120" width="300" height="90" rx="14" fill="#ffec99" stroke="#1e1e1e" stroke-width="2"/>
+<text x="530" y="160" font-size="20">P  Liste anheften</text>
+<text x="530" y="186" font-size="20">Shift+P  2x bis 10x</text>
+<rect x="760" y="120" width="300" height="90" rx="14" fill="#ffec99" stroke="#1e1e1e" stroke-width="2"/>
+<text x="910" y="160" font-size="20">Anzeige beim Laufen</text>
+<text x="910" y="186" font-size="20">habe / brauche  1/3</text>
+<rect x="760" y="270" width="300" height="90" rx="14" fill="#ffec99" stroke="#1e1e1e" stroke-width="2"/>
+<text x="910" y="310" font-size="20">V halten</text>
+<text x="910" y="336" font-size="20">Kisten markieren</text>
+<rect x="380" y="270" width="300" height="90" rx="14" fill="#ffec99" stroke="#1e1e1e" stroke-width="2"/>
+<text x="530" y="310" font-size="20">H  Material holen</text>
+<text x="530" y="336" font-size="20">aus allen Kisten</text>
+<rect x="380" y="420" width="300" height="90" rx="14" fill="#b2f2bb" stroke="#1e1e1e" stroke-width="2"/>
+<text x="530" y="460" font-size="20">Alles beisammen</text>
+<text x="530" y="486" font-size="20">bauen / herstellen</text>
+<rect x="0" y="600" width="300" height="90" rx="14" fill="#ffc9c9" stroke="#1e1e1e" stroke-width="2"/>
+<text x="150" y="640" font-size="20">Tod</text>
+<text x="150" y="666" font-size="20">roter Marker + Meter</text>
+<rect x="380" y="600" width="300" height="90" rx="14" fill="#ffec99" stroke="#1e1e1e" stroke-width="2"/>
+<text x="530" y="640" font-size="20">Esc &gt; ModHilfe</text>
+<text x="530" y="666" font-size="20">J Tasten, I aus, O leeren</text>
+<rect x="0" y="420" width="300" height="90" rx="14" fill="#d0bfff" stroke="#1e1e1e" stroke-width="2"/>
+<text x="150" y="460" font-size="20">Craft From Nearby</text>
+<text x="150" y="486" font-size="20">Containers (40 m)</text>
+<rect x="760" y="420" width="300" height="90" rx="14" fill="#d0bfff" stroke="#1e1e1e" stroke-width="2"/>
+<text x="910" y="460" font-size="20">Auto Store  K</text>
+<text x="910" y="486" font-size="20">Pin-Material bleibt</text>
+<rect x="760" y="600" width="300" height="90" rx="14" fill="#d0bfff" stroke="#1e1e1e" stroke-width="2"/>
+<text x="910" y="640" font-size="20">Continue, Mehrfach-</text>
+<text x="910" y="666" font-size="20">verschieben, Config-Menü</text>
+</svg>
