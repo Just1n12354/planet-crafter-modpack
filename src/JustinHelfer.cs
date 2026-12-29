@@ -13,7 +13,7 @@ using UnityEngine.InputSystem;
 
 namespace JustinHelfer
 {
-    [BepInPlugin("justin.planetcrafter.helfer", "Justin Helfer", "1.6.0")]
+    [BepInPlugin("justin.planetcrafter.helfer", "Justin Helfer", "1.7.0")]
     [BepInDependency(AutoStoreId, BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency(NaheKistenId, BepInDependency.DependencyFlags.SoftDependency)]
     public class Plugin : BaseUnityPlugin
@@ -39,7 +39,11 @@ namespace JustinHelfer
         bool anzeigeAus;
         float gespielt;
         bool hilfeAn;
-        bool modHilfe, englisch;
+        bool modHilfe;
+        ConfigEntry<string> sprache;
+        ConfigEntry<int> holWeite;
+        bool englisch { get { return sprache.Value == "en"; } }
+        static string T(string de, string en) { return self.englisch ? en : de; }
         EventSystem gesperrt;
 
         // Fertig berechnete Anzeige: einmal pro Sekunde gebaut, beim Zeichnen nur noch ausgegeben.
@@ -79,6 +83,8 @@ namespace JustinHelfer
             infoAn = Config.Bind("Anzeige", "Infozeile", true, "Uhrzeit, Spielzeit und Inventarplaetze anzeigen");
             keyHilfe = Config.Bind("Tasten", "Hilfe", Key.J, "Tastenuebersicht ein- und ausblenden");
             gesamtAn = Config.Bind("Anzeige", "Gesamtliste", true, "Ab zwei Listen: alles fehlende Material zusammengezaehlt");
+            holWeite = Config.Bind("Holen", "Reichweite", 40, "H holt nur aus Kisten bis zu dieser Entfernung in Metern. 0 = ganzer Planet. / Range for H in metres, 0 = whole planet.");
+            sprache = Config.Bind("Anzeige", "Sprache", Application.systemLanguage == SystemLanguage.German ? "de" : "en", "de oder en / de or en");
             Harmony.CreateAndPatchAll(typeof(Plugin));
             try { Verbinden(); }
             catch (Exception e) { Logger.LogWarning("Verbindung zu den anderen Mods fehlgeschlagen: " + e); }
@@ -157,7 +163,7 @@ namespace JustinHelfer
             SpielstandPruefen();
             beacon = new Beacon { pos = wer.transform.position, planet = Planet(), seit = Time.unscaledTime };
             Speichern();
-            Melden("Todesort markiert");
+            Melden(T("Todesort markiert", "Death location marked"));
         }
 
         static PlayerMainController Spieler()
@@ -256,7 +262,7 @@ namespace JustinHelfer
             {
                 beacon = null;
                 Speichern();
-                Melden("Todesort erreicht, Beacon entfernt");
+                Melden(T("Todesort erreicht, Beacon entfernt", "Death location reached, marker removed"));
             }
 
             var kb = Keyboard.current;
@@ -283,7 +289,7 @@ namespace JustinHelfer
                 funde.Clear();
                 beacon = null;
                 Speichern();
-                Melden("Listen und Beacon entfernt");
+                Melden(T("Listen und Beacon entfernt", "Lists and marker removed"));
             }
             if (Gedrueckt(kb, keyAnzeige.Value))
             {
@@ -294,7 +300,7 @@ namespace JustinHelfer
             if (Gedrueckt(kb, keySuchen.Value))
             {
                 KistenSuchen();
-                if (funde.Count == 0) Melden(pins.Count == 0 ? "Zuerst mit P etwas anheften" : "Keine Kiste mit fehlendem Material");
+                if (funde.Count == 0) Melden(pins.Count == 0 ? T("Zuerst mit P etwas anheften", "Pin something with P first") : T("Keine Kiste mit fehlendem Material", "No chest with missing materials"));
             }
             if (keySuchen.Value != Key.None && !kb[keySuchen.Value].isPressed) funde.Clear();
         }
@@ -338,7 +344,11 @@ namespace JustinHelfer
                 return;
             }
             var t = Tafel(Screen.width / m);
-            if (KnopfSprache(t).Contains(punkt)) englisch = !englisch;
+            if (KnopfSprache(t).Contains(punkt))
+            {
+                sprache.Value = englisch ? "de" : "en";
+                naechsteZaehlung = 0;
+            }
             else if (KnopfZu(t).Contains(punkt)) Schliessen();
         }
 
@@ -364,7 +374,7 @@ namespace JustinHelfer
                 GUI.color = new Color(0.95f, 0.45f, 0.05f, 1f);
                 GUI.DrawTexture(k, Texture2D.whiteTexture);
                 GUI.color = alt;
-                Text(k, "ModHilfe - hier klicken", Color.white, 34, TextAnchor.MiddleCenter);
+                Text(k, T("ModHilfe - hier klicken", "Mod help - click here"), Color.white, 34, TextAnchor.MiddleCenter);
                 return;
             }
             var t = Tafel(breite);
@@ -379,7 +389,7 @@ namespace JustinHelfer
             {
                 { pin, "Point at a blueprint: pin its materials to the screen, press again to unpin (max. 4)" },
                 { "Shift+" + pin, "Pinned blueprint: build it 2x, 3x ... up to 10x" },
-                { keyHolen.Value.ToString(), "Point at a blueprint: move the missing materials from your chests to your backpack" },
+                { keyHolen.Value.ToString(), "Point at a blueprint: fetch missing materials from chests " + (holWeite.Value > 0 ? "within " + holWeite.Value + " m" : "on this planet") },
                 { keySuchen.Value.ToString(), "Hold: mark the chests that contain missing materials" },
                 { keyHilfe.Value.ToString(), "Short key overview while playing" },
                 { aus, "Hide or show everything from this mod" },
@@ -391,7 +401,7 @@ namespace JustinHelfer
             {
                 { pin, "Maus auf Bauplan: Material anheften, nochmal drücken löst es (höchstens 4)" },
                 { "Shift+" + pin, "Angehefteter Bauplan: 2x, 3x ... bis 10x bauen" },
-                { keyHolen.Value.ToString(), "Maus auf Bauplan: fehlendes Material aus den Kisten ins Inventar holen" },
+                { keyHolen.Value.ToString(), "Maus auf Bauplan: fehlendes Material aus Kisten " + (holWeite.Value > 0 ? "bis " + holWeite.Value + " m" : "dieses Planeten") + " holen" },
                 { keySuchen.Value.ToString(), "Gedrückt halten: Kisten mit fehlendem Material markieren" },
                 { keyHilfe.Value.ToString(), "Kurze Tastenübersicht im Spiel" },
                 { aus, "Alle Anzeigen dieses Mods aus- und einblenden" },
@@ -463,13 +473,13 @@ namespace JustinHelfer
 
         void Pinnen(Group g)
         {
-            if (pins.Remove(g.GetId())) { mengen.Remove(g.GetId()); warFertig.Remove(g.GetId()); Melden("Geloest: " + Readable.GetGroupName(g)); }
+            if (pins.Remove(g.GetId())) { mengen.Remove(g.GetId()); warFertig.Remove(g.GetId()); Melden(T("Geloest: ", "Unpinned: ") + Readable.GetGroupName(g)); }
             else
             {
-                if (Zutaten(g).Count == 0) { Melden("Hat kein Rezept"); return; }
+                if (Zutaten(g).Count == 0) { Melden(T("Hat kein Rezept", "No recipe")); return; }
                 if (pins.Count >= 4) { mengen.Remove(pins[0]); warFertig.Remove(pins[0]); pins.RemoveAt(0); }
                 pins.Add(g.GetId());
-                Melden("Angeheftet: " + Readable.GetGroupName(g));
+                Melden(T("Angeheftet: ", "Pinned: ") + Readable.GetGroupName(g));
             }
             Speichern();
             naechsteZaehlung = 0;
@@ -595,20 +605,20 @@ namespace JustinHelfer
                     int rest = brauche - habe - lager;
                     var unter = rest > 0 ? Zutaten(teil) : null;
                     if (unter != null && unter.Count > 0)
-                        zeile.aus = "aus: " + string.Join(", ", unter.GroupBy(t => t.GetId())
+                        zeile.aus = T("aus: ", "from: ") + string.Join(", ", unter.GroupBy(t => t.GetId())
                             .Select(t => (t.Count() * rest) + "x " + Readable.GetGroupName(t.First())).ToArray());
                     k.hoehe += zeile.aus == null ? 34 : 54;
                     k.zeilen.Add(zeile);
                 }
-                k.status = fertig ? "Alles da - herstellen" : reicht ? "Reicht mit Kisten in der Naehe" : "Material fehlt";
+                k.status = fertig ? T("Alles da - herstellen", "Ready to craft") : reicht ? T("Reicht mit Kisten in der Nähe", "Enough with nearby chests") : T("Material fehlt", "Materials missing");
                 k.statusFarbe = fertig ? Color.green : reicht ? Color.cyan : Orange;
-                k.vorrat = "Vorrat: " + (moeglich == int.MaxValue ? 0 : moeglich) + "x";
+                k.vorrat = T("Vorrat: ", "Stock: ") + (moeglich == int.MaxValue ? 0 : moeglich) + "x";
                 karten.Add(k);
                 if (!fertig) warFertig.Remove(id);
-                else if (warFertig.Add(id) && !holtGerade) Melden("Alles beisammen: " + k.titel);
+                else if (warFertig.Add(id) && !holtGerade) Melden(T("Alles beisammen: ", "All materials ready: ") + k.titel);
             }
             if (!gesamtAn.Value || karten.Count < 2) return;
-            var summe = new Karte { titel = "Insgesamt noch holen", hoehe = 30 + 6 };
+            var summe = new Karte { titel = T("Insgesamt noch holen", "Still to collect"), hoehe = 30 + 6 };
             foreach (var f in gesamt)
             {
                 int n = f.Value - Anzahl(imRucksack, f.Key);
@@ -628,7 +638,7 @@ namespace JustinHelfer
         {
             var rucksack = Rucksack();
             var zutaten = Zutaten(g);
-            if (rucksack == null || zutaten.Count == 0) { Melden("Hat kein Rezept"); yield break; }
+            if (rucksack == null || zutaten.Count == 0) { Melden(T("Hat kein Rezept", "No recipe")); yield break; }
             holtGerade = true;
 
             var vorher = new Dictionary<string, int>();
@@ -641,13 +651,16 @@ namespace JustinHelfer
             }
             if (fehlt.Count == 0)
             {
-                Melden("Schon alles im Inventar: " + Readable.GetGroupName(g));
+                Melden(T("Schon alles im Inventar: ", "Already in your backpack: ") + Readable.GetGroupName(g));
                 holtGerade = false;
                 yield break;
             }
 
             var inventare = new List<Inventory>();
-            var kisten = Kisten().ToList();
+            var spieler = Spieler();
+            var kisten = Kisten()
+                .Where(k => holWeite.Value <= 0 || Vector3.Distance(spieler.transform.position, k.GetPosition()) <= holWeite.Value)
+                .ToList();
             int offen = kisten.Count;
             foreach (var k in kisten)
                 InventoriesHandler.Instance.GetWorldObjectInventory(k, inv => { if (inv != null) inventare.Add(inv); offen--; });
@@ -682,8 +695,10 @@ namespace JustinHelfer
                 if (da < f.Value)
                     nochFehlt.Add((f.Value - da) + "x " + Readable.GetGroupName(zutaten.First(z => z.GetId() == f.Key)));
             }
-            string text = geholt + " Teile geholt";
-            if (nochFehlt.Count > 0) text += (voll ? " (Inventar voll)" : "") + " - fehlt: " + string.Join(", ", nochFehlt.ToArray());
+            string text = geholt + T(" Teile geholt", " items fetched");
+            if (nochFehlt.Count > 0)
+                text += (voll ? T(" (Inventar voll)", " (backpack full)") : "") + T(" - fehlt: ", " - missing: ") + string.Join(", ", nochFehlt.ToArray())
+                    + (holWeite.Value > 0 ? T(" (Kisten bis " + holWeite.Value + " m)", " (chests within " + holWeite.Value + " m)") : "");
             Melden(text);
             Logger.LogInfo(Readable.GetGroupName(g) + ": " + text + " (" + kisten.Count + " Kisten)");
             naechsteZaehlung = 0;
@@ -809,13 +824,13 @@ namespace JustinHelfer
         {
             var zeilen = new[]
             {
-                keyPin.Value + "  Liste anheften / loesen (Maus auf Bauplan)",
-                "Shift+" + keyPin.Value + "  Menge erhoehen",
-                keyHolen.Value + "  Material aus den Kisten holen",
-                keySuchen.Value + "  halten: Kisten mit Material zeigen",
-                keyLeeren.Value + "  Listen und Beacon entfernen",
-                keyAnzeige.Value + "  Anzeige aus / ein",
-                keyHilfe.Value + "  diese Hilfe"
+                keyPin.Value + T("  Liste anheften / loesen (Maus auf Bauplan)", "  pin / unpin list (mouse on blueprint)"),
+                "Shift+" + keyPin.Value + T("  Menge erhoehen", "  increase amount"),
+                keyHolen.Value + T("  Material aus den Kisten holen", "  fetch materials from chests"),
+                keySuchen.Value + T("  halten: Kisten mit Material zeigen", "  hold: show chests with materials"),
+                keyLeeren.Value + T("  Listen und Beacon entfernen", "  remove lists and marker"),
+                keyAnzeige.Value + T("  Anzeige aus / ein", "  hide / show overlay"),
+                keyHilfe.Value + T("  diese Hilfe", "  this help")
             };
             var r = new Rect((breite - 460) / 2f, 300, 460, 20 + zeilen.Length * 30);
             Kasten(r, 0.9f);
@@ -846,8 +861,8 @@ namespace JustinHelfer
             if (r == null) return;
             int belegt = r.GetInsideWorldObjects().Count, platz = r.GetSize();
             int min = (int)(gespielt / 60f);
-            string t = DateTime.Now.ToString("HH:mm") + "   gespielt " + (min / 60) + ":" + (min % 60).ToString("00")
-                + "   Inventar " + belegt + "/" + platz;
+            string t = DateTime.Now.ToString("HH:mm") + T("   gespielt ", "   played ") + (min / 60) + ":" + (min % 60).ToString("00")
+                + T("   Inventar ", "   backpack ") + belegt + "/" + platz;
             var feld = new Rect(breite - 350, panelOben.Value - 32, 330, 26);
             Kasten(feld, 0.6f);
             Color c = belegt >= platz ? new Color(1f, 0.35f, 0.3f) : belegt >= platz - 3 ? new Color(1f, 0.75f, 0.3f) : Color.white;
@@ -873,7 +888,7 @@ namespace JustinHelfer
             GUI.matrix = alt;
             int meter = Mathf.RoundToInt(Vector3.Distance(p.transform.position, beacon.pos));
             Kasten(new Rect(x - 55, y + 16, 110, 24), 0.75f);
-            Text(new Rect(x - 55, y + 16, 110, 24), "Tod " + meter + " m", Color.white, 17, TextAnchor.MiddleCenter);
+            Text(new Rect(x - 55, y + 16, 110, 24), T("Tod ", "Death ") + meter + " m", Color.white, 17, TextAnchor.MiddleCenter);
         }
     }
 }

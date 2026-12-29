@@ -18,14 +18,18 @@ Game in another folder? Run `install.ps1 -GameDir "D:\...\The Planet Crafter"`.
 |---|---|
 | P | Point at a blueprint: pin its materials to the screen (max. 4) |
 | Shift+P | Plan it 2x, 3x ... up to 10x |
-| H | Point at a blueprint: fetch the missing materials from your chests |
+| H | Point at a blueprint: fetch the missing materials from chests within 40 m |
 | V (hold) | Show the chests that contain missing materials |
 | J | Key overview |
 | I | Hide / show the mod |
 | O | Clear pinned lists and death marker |
 | Esc | **ModHilfe** button: everything explained, German or English |
 
-It also marks where you died and shows time, play time and backpack slots. In-game labels are German.
+It also marks where you died and shows time, play time and backpack slots. The mod speaks German or English (follows your system language, switch it in **ModHilfe**).
+
+Range of H: `Reichweite` in `BepInEx/config/justin.planetcrafter.helfer.cfg`, default 40 m, `0` = whole planet. All keys can be changed there too.
+
+**Only my mod, without building:** download the ZIP from [Releases](https://github.com/Just1n12354/planet-crafter-modpack/releases/latest) and unpack it into `BepInEx/plugins`.
 
 ## What is in the pack
 
@@ -38,7 +42,7 @@ It also marks where you died and shows time, play time and backpack slots. In-ga
 | (UI) Inventory Move Multiple Items | akarnokd | move several items at once |
 | (UI) Mod Config Menu | akarnokd | change mod settings in game |
 
-Justin Helfer gives no free items, no speed and no teleport. H does fetch from chests at any distance on the current planet. The two mods their author labels "(Cheat)" make chest handling easier than in the base game; delete their folders if you do not want that.
+Justin Helfer gives no free items, no speed and no teleport. The two mods their author labels "(Cheat)" make chest handling easier than in the base game; delete their folders if you do not want that.
 
 Tested with game version 2.210 and BepInEx 5.4.23.6, single player. As a co-op guest some chest counts may be missing. Remove akarnokd's *Pin Recipe to Screen* if you have it.
 
